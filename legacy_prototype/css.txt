@@ -1,0 +1,136 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  background:#000;
+  color:#e5e7eb;
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+
+#scene-container{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+.page{
+  position:relative;
+  z-index:5;
+}
+
+.section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4rem 1.5rem;
+}
+
+.panel{
+  max-width:1100px;
+  width:100%;
+  background:rgba(10,12,18,.82);
+  backdrop-filter:blur(26px);
+  border:1px solid rgba(100,150,255,.25);
+  border-radius:16px;
+  padding:3.5rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
+
+  opacity:0;
+  transform:translateY(50px);
+  transition:.8s ease;
+}
+
+.panel.show{
+  opacity:1;
+  transform:none;
+}
+
+h1{
+  font-size:3.6rem;
+  background:linear-gradient(135deg,#fff,#9ec5ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+h2{
+  font-size:2.4rem;
+  margin-bottom:1.2rem;
+}
+
+h3{
+  font-size:1.3rem;
+  color:#bfdbfe;
+}
+
+p{
+  color:#cbd5e1;
+  line-height:1.7;
+  margin-top:.6rem;
+}
+
+.tagline{
+  font-size:1.2rem;
+  margin-top:1.2rem;
+}
+
+.cta{
+  display:flex;
+  gap:1.5rem;
+  justify-content:center;
+  margin-top:2.5rem;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:1.1rem 2.8rem;
+  border-radius:12px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#3b82f6,#6366f1);
+  color:#fff;
+  box-shadow:0 10px 35px rgba(59,130,246,.55);
+}
+
+.primary:hover{
+  transform:translateY(-3px);
+}
+
+.secondary{
+  border:2px solid rgba(100,150,255,.35);
+  color:#e5e7eb;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.6rem;
+  margin-top:2rem;
+}
+
+.card{
+  background:rgba(18,22,34,.7);
+  padding:2rem;
+  border-radius:12px;
+  border-left:4px solid #3b82f6;
+}
+
+footer{
+  text-align:center;
+  padding:3rem 1rem;
+  color:#94a3b8;
+}
+
+@media(max-width:768px){
+  h1{font-size:2.5rem}
+  h2{font-size:1.9rem}
+  .panel{padding:2.3rem}
+}
