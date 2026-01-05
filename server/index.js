@@ -13,7 +13,7 @@ app.use(express.json());
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/skills', require('./routes/skillRoutes'));
-app.use('/api/assessment', require('./routes/assessmentRoutes'));
+// Assessment routes removed for cleanup
 
 // Basic Route
 app.get('/', (req, res) => {

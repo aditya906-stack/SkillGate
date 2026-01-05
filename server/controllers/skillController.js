@@ -14,16 +14,6 @@ exports.seedSkills = async (req, res) => {
   try {
     const skills = [
       { 
-        name: 'JavaScript', 
-        category: 'Language', 
-        icon: 'fa-js', 
-        description: 'Core web programming language',
-        resources: [
-          { title: 'MDN Web Docs - JavaScript', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', type: 'article' },
-          { title: 'JavaScript.info', url: 'https://javascript.info/', type: 'course' }
-        ]
-      },
-      { 
         name: 'React', 
         category: 'Frontend', 
         icon: 'fa-react', 
@@ -43,22 +33,91 @@ exports.seedSkills = async (req, res) => {
           { title: 'Node.js Crash Course', url: 'https://www.youtube.com/watch?v=fBNz5xF-Kx4', type: 'video' }
         ]
       },
-      { name: 'Python', category: 'Language', icon: 'fa-python', description: 'Versatile programming language' },
-      { name: 'MongoDB', category: 'Database', icon: 'fa-database', description: 'NoSQL database program' }
+      { 
+        name: 'Python', 
+        category: 'Language', 
+        icon: 'fa-python', 
+        description: 'Versatile programming language for Web, Data, and AI',
+        resources: [
+          { title: 'Python.org', url: 'https://www.python.org/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'Java', 
+        category: 'Language', 
+        icon: 'fa-java', 
+        description: 'Object-oriented programming language',
+        resources: [
+            { title: 'Java Documentation', url: 'https://docs.oracle.com/en/java/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'TypeScript', 
+        category: 'Language', 
+        icon: 'fa-code', 
+        description: 'Typed superset of JavaScript',
+        resources: [
+            { title: 'TypeScript Docs', url: 'https://www.typescriptlang.org/docs/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'Docker', 
+        category: 'DevOps', 
+        icon: 'fa-docker', 
+        description: 'Platform for developing, shipping, and running applications',
+        resources: [
+            { title: 'Docker Get Started', url: 'https://www.docker.com/get-started/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'AWS', 
+        category: 'Cloud', 
+        icon: 'fa-aws', 
+        description: 'Amazon Web Services cloud platform',
+        resources: [
+            { title: 'AWS Documentation', url: 'https://docs.aws.amazon.com/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'SQL', 
+        category: 'Database', 
+        icon: 'fa-database', 
+        description: 'Standard language for relational databases',
+        resources: [
+            { title: 'W3Schools SQL', url: 'https://www.w3schools.com/sql/', type: 'course' }
+        ]
+      },
+      { 
+        name: 'Ethical Hacking', 
+        category: 'Security', 
+        icon: 'fa-user-secret', 
+        description: 'Security testing and vulnerability assessment',
+        resources: [
+            { title: 'HackerOne', url: 'https://www.hackerone.com/', type: 'article' }
+        ]
+      },
+      { 
+        name: 'Machine Learning', 
+        category: 'AI/ML', 
+        icon: 'fa-brain', 
+        description: 'Building systems that learn from data',
+        resources: [
+            { title: 'Google ML Crash Course', url: 'https://developers.google.com/machine-learning/crash-course', type: 'course' }
+        ]
+      }
     ];
 
-    // Check if skills exist
-    const count = await Skill.countDocuments();
-    if (count === 0) {
-      await Skill.insertMany(skills);
-      return res.json({ msg: 'Skills seeded successfully', skills });
-    } else {
-      // Update existing skills with resources (For dev/demo purposes)
-      for (const skillData of skills) {
-        await Skill.findOneAndUpdate({ name: skillData.name }, { resources: skillData.resources });
-      }
-      return res.json({ msg: 'Skills updated/seeded successfully' });
+    // Upsert all skills
+    for (const skillData of skills) {
+      await Skill.findOneAndUpdate(
+        { name: skillData.name }, 
+        skillData, 
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
     }
+
+    return res.json({ msg: 'Skills seeded/updated successfully', count: skills.length });
+
   } catch (err) {
     console.error(err.message);
     res.status(500).send('Server Error');
