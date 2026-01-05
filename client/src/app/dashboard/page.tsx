@@ -46,11 +46,11 @@ export default function Dashboard() {
         console.error('Error fetching skills', err);
       }
     };
-    if (user?.role === 'candidate' && availableSkills.length === 0) {
+    if (availableSkills.length === 0) {
       fetchSkills();
     }
     return () => { active = false; };
-  }, [user?.role, availableSkills.length]);
+  }, [availableSkills.length]);
 
   const handleAddSkill = useCallback(async (skillId: string) => {
     setAddingSkill(skillId);
@@ -278,7 +278,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {user.role === 'candidate' && (
+        {user.role !== 'company' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* My Skills Section */}
             <div>
